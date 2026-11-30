@@ -10,7 +10,15 @@ def Lsp()
 enddef
 
 def Undercurl()
-    if has("gui_running") || !exists("$WSL_DISTRO_NAME")
+    if has("gui_running")
+        return
+    endif
+    if $TERM == 'alacritty'
+        &t_Cs = "\e[4:3m"
+        &t_Ce = "\e[4:0m"
+        &t_AU = "\e[58:2::%p1%{65536}%/%d:%p1%{256}%/%{255}%&%d:%p1%{255}%&%dm"
+        &t_8u = "\e[58:2::%lu:%lu:%lum"
+    elseif !exists("$WSL_DISTRO_NAME")
         return
     endif
     if g:colors_name == 'habamax'
